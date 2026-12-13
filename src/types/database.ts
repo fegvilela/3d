@@ -121,6 +121,12 @@ isOneToOne: false
       foreignKeyName: "encomenda_item_produto_id_fkey"
       columns: ["produto_id"]
 isOneToOne: false
+      referencedRelation: "v_produto_desempenho"
+      referencedColumns: ["produto_id"]
+    },{
+      foreignKeyName: "encomenda_item_produto_id_fkey"
+      columns: ["produto_id"]
+isOneToOne: false
       referencedRelation: "v_produto_estoque"
       referencedColumns: ["produto_id"]
     },{
@@ -167,6 +173,12 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "produto"
       referencedColumns: ["id"]
+    },{
+      foreignKeyName: "evento_item_produto_id_fkey"
+      columns: ["produto_id"]
+isOneToOne: false
+      referencedRelation: "v_produto_desempenho"
+      referencedColumns: ["produto_id"]
     },{
       foreignKeyName: "evento_item_produto_id_fkey"
       columns: ["produto_id"]
@@ -223,6 +235,12 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "produto"
       referencedColumns: ["id"]
+    },{
+      foreignKeyName: "lote_producao_produto_id_fkey"
+      columns: ["produto_id"]
+isOneToOne: false
+      referencedRelation: "v_produto_desempenho"
+      referencedColumns: ["produto_id"]
     },{
       foreignKeyName: "lote_producao_produto_id_fkey"
       columns: ["produto_id"]
@@ -535,6 +553,12 @@ isOneToOne: false
       foreignKeyName: "movimento_produto_produto_id_fkey"
       columns: ["produto_id"]
 isOneToOne: false
+      referencedRelation: "v_produto_desempenho"
+      referencedColumns: ["produto_id"]
+    },{
+      foreignKeyName: "movimento_produto_produto_id_fkey"
+      columns: ["produto_id"]
+isOneToOne: false
       referencedRelation: "v_produto_estoque"
       referencedColumns: ["produto_id"]
     },{
@@ -631,6 +655,12 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "produto"
       referencedColumns: ["id"]
+    },{
+      foreignKeyName: "produto_acabamento_produto_id_fkey"
+      columns: ["produto_id"]
+isOneToOne: false
+      referencedRelation: "v_produto_desempenho"
+      referencedColumns: ["produto_id"]
     },{
       foreignKeyName: "produto_acabamento_produto_id_fkey"
       columns: ["produto_id"]
@@ -753,6 +783,12 @@ isOneToOne: false
       foreignKeyName: "venda_produto_id_fkey"
       columns: ["produto_id"]
 isOneToOne: false
+      referencedRelation: "v_produto_desempenho"
+      referencedColumns: ["produto_id"]
+    },{
+      foreignKeyName: "venda_produto_id_fkey"
+      columns: ["produto_id"]
+isOneToOne: false
       referencedRelation: "v_produto_estoque"
       referencedColumns: ["produto_id"]
     },{
@@ -858,6 +894,14 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"v_dashboard_mes": {
+                  Row: {
+                    "custo_feiras": number | null,"faturamento": number | null,"horas_producao": number | null,"itens": number | null,"loja_id": number | null,"lucro_liquido": number | null,"lucro_por_hora": number | null,"lucro_vendas": number | null,"mes": string | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    
+                  ]
                 },"v_encomenda_resumo": {
                   Row: {
                     "cliente_nome": string,"contato": string | null,"data_pedido": string,"encomenda_id": number,"loja_id": number,"observacoes": string | null,"pecas": number | null,"pecas_prontas": number | null,"prazo": string | null,"saldo": number | null,"sinal_pago": number,"status": Database["beads"]['Enums']["status_encomenda"],"total_itens": number | null
@@ -886,6 +930,12 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "produto"
       referencedColumns: ["id"]
+    },{
+      foreignKeyName: "lote_producao_produto_id_fkey"
+      columns: ["produto_id"]
+isOneToOne: false
+      referencedRelation: "v_produto_desempenho"
+      referencedColumns: ["produto_id"]
     },{
       foreignKeyName: "lote_producao_produto_id_fkey"
       columns: ["produto_id"]
@@ -940,6 +990,12 @@ isOneToOne: false
       foreignKeyName: "lote_producao_produto_id_fkey"
       columns: ["produto_id"]
 isOneToOne: false
+      referencedRelation: "v_produto_desempenho"
+      referencedColumns: ["produto_id"]
+    },{
+      foreignKeyName: "lote_producao_produto_id_fkey"
+      columns: ["produto_id"]
+isOneToOne: false
       referencedRelation: "v_produto_estoque"
       referencedColumns: ["produto_id"]
     },{
@@ -982,6 +1038,14 @@ isOneToOne: false
                            "altura"?: number | null,"ativo"?: boolean | null,"complexidade"?: Database["beads"]['Enums']["complexidade"] | null,"foto_path"?: string | null,"largura"?: number | null,"loja_id"?: number | null,"modelo_id"?: number | null,"nome"?: string | null,"produtos"?: never,"total_beads"?: never,"variacoes"?: never
                          }
                         Relationships: [
+                    
+                  ]
+                },"v_produto_desempenho": {
+                  Row: {
+                    "loja_id": number,"lucro": number | null,"lucro_medio_un": number | null,"lucro_por_hora_real": number | null,"lucro_por_hora_tabela": number | null,"minutos_un": number | null,"nome_produto": string | null,"produto_id": number,"receita": number | null,"unidades": number | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
                     
                   ]
                 },"v_produto_estoque": {
@@ -1064,6 +1128,12 @@ isOneToOne: false
       foreignKeyName: "venda_produto_id_fkey"
       columns: ["produto_id"]
 isOneToOne: false
+      referencedRelation: "v_produto_desempenho"
+      referencedColumns: ["produto_id"]
+    },{
+      foreignKeyName: "venda_produto_id_fkey"
+      columns: ["produto_id"]
+isOneToOne: false
       referencedRelation: "v_produto_estoque"
       referencedColumns: ["produto_id"]
     },{
@@ -1128,6 +1198,12 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "produto"
       referencedColumns: ["id"]
+    },{
+      foreignKeyName: "venda_produto_id_fkey"
+      columns: ["produto_id"]
+isOneToOne: false
+      referencedRelation: "v_produto_desempenho"
+      referencedColumns: ["produto_id"]
     },{
       foreignKeyName: "venda_produto_id_fkey"
       columns: ["produto_id"]
