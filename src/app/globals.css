@@ -1,26 +1,36 @@
 @import "tailwindcss";
 
+/* Paleta parecida com o app 3D: roxo + laranja */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f7f5fb;
+  --foreground: #1d1729;
+  --card: #ffffff;
+  --muted: #f0ecf7;
+  --muted-foreground: #6b6280;
+  --border: #e3ddee;
+  --primary: #7c3aed;
+  --primary-foreground: #ffffff;
+  --accent: #f97316;
+  --accent-foreground: #ffffff;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
 }
