@@ -704,6 +704,26 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"v_compra_acabamento": {
+                  Row: {
+                    "acabamento": string,"acabamento_id": number,"data": string,"id": number,"link_anuncio": string | null,"loja_id": number,"preco_unit": number | null,"qtd": number,"valor_pago": number | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "movimento_acabamento_acabamento_id_fkey"
+      columns: ["acabamento_id"]
+isOneToOne: false
+      referencedRelation: "acabamento"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "movimento_acabamento_acabamento_id_fkey"
+      columns: ["acabamento_id"]
+isOneToOne: false
+      referencedRelation: "v_acabamento_estoque"
+      referencedColumns: ["acabamento_id"]
+    }
+                  ]
                 },"v_compra_bead_preco": {
                   Row: {
                     "cor": string,"cor_id": number,"data": string,"fornecedor": string | null,"id": number,"link_anuncio": string | null,"loja_id": number,"observacoes": string | null,"peso_g": number | null,"preco_por_mil": number | null,"qtd_beads": number,"ultima_compra": boolean | null,"valor_pago": number
@@ -726,7 +746,7 @@ isOneToOne: false
                   ]
                 },"v_cor_estoque": {
                   Row: {
-                    "cor_id": number,"custo_por_bead": number | null,"estoque_baixo": boolean | null,"estoque_beads": number | null,"estoque_g": number | null,"estoque_minimo": number,"hex": string,"loja_id": number,"marca": string,"nome": string,"tamanho": Database["beads"]['Enums']["tamanho_bead"]
+                    "ativo": boolean,"beads_por_grama": number | null,"codigo_fabricante": string | null,"cor_id": number,"custo_por_bead": number | null,"estoque_baixo": boolean | null,"estoque_beads": number | null,"estoque_g": number | null,"estoque_minimo": number,"hex": string,"loja_id": number,"marca": string,"nome": string,"tamanho": Database["beads"]['Enums']["tamanho_bead"]
                   }
                   ComputedFields: never
                   Relationships: [

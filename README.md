@@ -7,7 +7,7 @@ App para controlar a produção de pixel art com beads: cores e estoque, modelos
 | Etapa | Conteúdo | Status |
 | --- | --- | --- |
 | a | Banco (migrations), auth, loja e membros, layout com navegação | ✅ |
-| b | Cores, compras de beads e acabamentos | — |
+| b | Cores, compras de beads e acabamentos | ✅ |
 | c | Modelos, variações e produtos | — |
 | d | Produção (lotes, cronômetro) e precificação | — |
 | e | Vendas, feiras, encomendas e acertos | — |
@@ -25,6 +25,7 @@ supabase/
     20261213000004_beads_funcoes.sql   # criar_loja, adicionar_membro, triggers, concluir_lote, fechar_acerto
     20261213000005_rls_storage.sql     # RLS por loja e bucket "fotos"
     20261213000006_dados_exemplo.sql   # função beads.carregar_exemplo()
+    20261213000007_etapa_b.sql         # beads/grama na view de cores, custo médio dos acabamentos
   seed.sql                             # SÓ para o Supabase local: conta de teste + exemplo
 src/
   proxy.ts                             # (antigo middleware) renova a sessão e protege as rotas
@@ -121,3 +122,22 @@ join beads.modelo_variacao v on v.id = vc.variacao_id where v.nome = 'Shiny';  -
 
 No SQL Editor você roda como `postgres` (sem RLS). Para simular uma usuária:
 `set local role authenticated; set local request.jwt.claims = '{"sub":"<uuid>"}';` dentro de uma transação.
+
+## Como testar a etapa (b)
+
+Aplique a migration nova com `npx supabase db push` (ou cole `20261213000007_etapa_b.sql` no SQL Editor).
+
+1. **Cores** (`/cores`): use os filtros por tamanho e "Estoque baixo". Cadastre uma cor nova, por exemplo Rosa claro `#F4C6D8` 2.6mm. Cadastrar a mesma cor de novo mostra um erro de duplicada.
+2. **Compra em gramas** (`/cores/compras`): escolha a cor, informe 10 gramas e R$ 12,50. A prévia mostra 1.200 beads (120 beads/g) e R$ 10,42 por mil. Um link sem `https://` é recusado. Depois de salvar, a compra aparece no histórico com o link clicável e a etiqueta "última".
+3. **Ajuste** (na página da cor): registre −50 com um motivo. O estoque cai para 1.150. Excluir a compra apaga também a entrada dela no estoque.
+4. **Acabamentos** (`/acabamentos`): na Argola de chaveiro, registre 100 unidades por R$ 50. O custo unitário vira a média ponderada das compras: (50 × 0,35 + 50) / 150 = R$ 0,45. No Painel, o custo do Lacinho (chaveiro) sobe de R$ 5,70 para R$ 5,81.
+
+Para conferir no SQL:
+
+```sql
+select nome, estoque_beads, estoque_g, beads_por_grama, custo_por_bead * 1000 as por_mil from beads.v_cor_estoque;
+select * from beads.v_compra_bead_preco order by data desc;
+select * from beads.v_compra_acabamento order by data desc;
+```
+
+Os números digitados aceitam o padrão brasileiro (`12,50`, `1.234,56`).
