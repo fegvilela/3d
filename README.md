@@ -8,10 +8,10 @@ App para controlar a produção de pixel art com beads: cores e estoque, modelos
 | --- | --- | --- |
 | a | Banco (migrations), auth, loja e membros, layout com navegação | ✅ |
 | b | Cores, compras de beads e acabamentos | ✅ |
-| c | Modelos, variações e produtos | — |
-| d | Produção (lotes, cronômetro) e precificação | — |
-| e | Vendas, feiras, encomendas e acertos | — |
-| f | Dashboard | — |
+| c | Modelos, variações e produtos | ✅ |
+| d | Produção (lotes, cronômetro) e precificação | ✅ |
+| e | Vendas, feiras, encomendas e acertos | ✅ |
+| f | Dashboard | ✅ |
 
 ## Estrutura
 
@@ -26,13 +26,18 @@ supabase/
     20261213000005_rls_storage.sql     # RLS por loja e bucket "fotos"
     20261213000006_dados_exemplo.sql   # função beads.carregar_exemplo()
     20261213000007_etapa_b.sql         # beads/grama na view de cores, custo médio dos acabamentos
+    20261213000008_etapa_c.sql         # salvar_receita, salvar_variacao, acabamentos do produto, v_modelo_resumo
+    20261213000009_etapa_d.sql         # cronômetro, necessidade de beads do lote, lista de lotes
+    20261213000010_etapa_e.sql         # encomendas (total, entrega), histórico/desfazer acerto, lista de vendas
+    20261213000011_etapa_f.sql         # v_dashboard_mes e v_produto_desempenho
   seed.sql                             # SÓ para o Supabase local: conta de teste + exemplo
 src/
   proxy.ts                             # (antigo middleware) renova a sessão e protege as rotas
   app/(auth)/login/                    # entrar / criar conta
   app/auth/confirm/                    # link de confirmação de e-mail
   app/onboarding/                      # criar a loja (ou pedir para ser adicionada)
-  app/(app)/                           # telas logadas (painel, configurações e as próximas etapas)
+  app/(app)/                           # telas logadas: painel, vender, produção, cores, acabamentos, modelos,
+                                       # produtos, estoque, feiras, encomendas, acertos, configurações
   components/ui/                       # botão, input, card etc. (estilo shadcn)
   lib/supabase/                        # clientes browser, server e proxy
   lib/dal.ts                           # sessão e loja (Data Access Layer)
@@ -110,7 +115,7 @@ Scripts úteis: `npm run lint`, `npm run typecheck`, `npm run build`, `npm run d
 1. Rode as migrations e abra o app. Qualquer rota sem login leva para `/login`.
 2. Crie a sua conta em **Criar conta** (confirme pelo e-mail, se a confirmação estiver ligada no Supabase).
 3. Em `/onboarding`, crie a loja com **Carregar dados de exemplo** marcado.
-4. O Painel deve mostrar 5 cores e 3 produtos: Lacinho (chaveiro), Lacinho (ímã) e Lacinho Shiny (ímã), todos com 280 beads.
+4. Em **Cores** aparecem 5 cores e em **Produtos** 3 produtos: Lacinho (chaveiro), Lacinho (ímã) e Lacinho Shiny (ímã), todos com 280 beads.
 5. A Dani cria a conta dela e cai na tela de onboarding. Em **Configurações → Membros**, adicione o e-mail dela. Ao recarregar, ela vê o mesmo Painel.
 6. No SQL Editor, confira os números direto no banco:
 
@@ -130,7 +135,7 @@ Aplique a migration nova com `npx supabase db push` (ou cole `20261213000007_eta
 1. **Cores** (`/cores`): use os filtros por tamanho e "Estoque baixo". Cadastre uma cor nova, por exemplo Rosa claro `#F4C6D8` 2.6mm. Cadastrar a mesma cor de novo mostra um erro de duplicada.
 2. **Compra em gramas** (`/cores/compras`): escolha a cor, informe 10 gramas e R$ 12,50. A prévia mostra 1.200 beads (120 beads/g) e R$ 10,42 por mil. Um link sem `https://` é recusado. Depois de salvar, a compra aparece no histórico com o link clicável e a etiqueta "última".
 3. **Ajuste** (na página da cor): registre −50 com um motivo. O estoque cai para 1.150. Excluir a compra apaga também a entrada dela no estoque.
-4. **Acabamentos** (`/acabamentos`): na Argola de chaveiro, registre 100 unidades por R$ 50. O custo unitário vira a média ponderada das compras: (50 × 0,35 + 50) / 150 = R$ 0,45. No Painel, o custo do Lacinho (chaveiro) sobe de R$ 5,70 para R$ 5,81.
+4. **Acabamentos** (`/acabamentos`): na Argola de chaveiro, registre 100 unidades por R$ 50. O custo unitário vira a média ponderada das compras: (50 × 0,35 + 50) / 150 = R$ 0,45. Em **Produtos**, o custo do Lacinho (chaveiro) sobe de R$ 5,70 para R$ 5,81.
 
 Para conferir no SQL:
 
@@ -141,3 +146,23 @@ select * from beads.v_compra_acabamento order by data desc;
 ```
 
 Os números digitados aceitam o padrão brasileiro (`12,50`, `1.234,56`).
+
+## Como testar as etapas (c) a (f)
+
+O roteiro completo, com os valores esperados passo a passo, está no documento de testes que acompanha o zip. Resumo:
+
+- **(c) Modelos** (`/modelos`): foto, receita de cores (cor repetida é recusada), variações por troca de cor (Shiny = rosa↔azul) e produtos (variação × formato) com acabamentos e preço.
+- **(d) Produção** (`/producao`): lote → cronômetro ou minutos manuais por etapa → necessidade de beads × estoque → **Concluir lote** baixa beads e acabamentos e soma o produto no estoque; **Reabrir** desfaz.
+- **(e) Vendas** (`/vender`, `/feiras`, `/encomendas`, `/acertos`): venda rápida pelo celular, feira com o que foi levado e resultado, encomenda com sinal, lotes e entrega (vira venda), acerto com divisão de lucro e desfazer.
+- **(f) Painel** (`/`): faturamento e lucro do mês, lucro por hora, gráfico de 12 meses (com tabela), mais vendidos, mais lucrativos por hora, cores abaixo do mínimo, encomendas em andamento e resultado das feiras.
+
+Views úteis para consultar direto no SQL:
+
+```sql
+select * from beads.v_dashboard_mes order by mes desc;        -- faturamento, lucro líquido, horas, lucro/h
+select * from beads.v_produto_desempenho order by lucro desc; -- vendas reais por produto
+select * from beads.v_evento_resultado order by data desc;    -- resultado de cada feira
+select * from beads.v_acerto_aberto;                          -- o que falta acertar
+select * from beads.v_encomenda_resumo;                       -- encomendas, saldo e peças prontas
+select * from beads.v_lote_lista order by data desc;          -- lotes com tempo e custo
+```
