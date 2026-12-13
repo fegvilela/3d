@@ -106,6 +106,12 @@ isOneToOne: false
       referencedRelation: "encomenda"
       referencedColumns: ["id"]
     },{
+      foreignKeyName: "encomenda_item_encomenda_id_fkey"
+      columns: ["encomenda_id"]
+isOneToOne: false
+      referencedRelation: "v_encomenda_resumo"
+      referencedColumns: ["encomenda_id"]
+    },{
       foreignKeyName: "encomenda_item_produto_id_fkey"
       columns: ["produto_id"]
 isOneToOne: false
@@ -205,6 +211,12 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "encomenda"
       referencedColumns: ["id"]
+    },{
+      foreignKeyName: "lote_producao_encomenda_id_fkey"
+      columns: ["encomenda_id"]
+isOneToOne: false
+      referencedRelation: "v_encomenda_resumo"
+      referencedColumns: ["encomenda_id"]
     },{
       foreignKeyName: "lote_producao_produto_id_fkey"
       columns: ["produto_id"]
@@ -547,6 +559,12 @@ isOneToOne: false
       foreignKeyName: "movimento_produto_venda_id_fkey"
       columns: ["venda_id"]
 isOneToOne: false
+      referencedRelation: "v_venda_lista"
+      referencedColumns: ["venda_id"]
+    },{
+      foreignKeyName: "movimento_produto_venda_id_fkey"
+      columns: ["venda_id"]
+isOneToOne: false
       referencedRelation: "v_venda_resultado"
       referencedColumns: ["id"]
     },{
@@ -702,11 +720,23 @@ isOneToOne: false
                   }
                   Relationships: [
                     {
+      foreignKeyName: "venda_acerto_id_fkey"
+      columns: ["acerto_id"]
+isOneToOne: false
+      referencedRelation: "v_acerto_historico"
+      referencedColumns: ["acerto_id"]
+    },{
       foreignKeyName: "venda_encomenda_id_fkey"
       columns: ["encomenda_id"]
 isOneToOne: false
       referencedRelation: "encomenda"
       referencedColumns: ["id"]
+    },{
+      foreignKeyName: "venda_encomenda_id_fkey"
+      columns: ["encomenda_id"]
+isOneToOne: false
+      referencedRelation: "v_encomenda_resumo"
+      referencedColumns: ["encomenda_id"]
     },{
       foreignKeyName: "venda_evento_id_fkey"
       columns: ["evento_id"]
@@ -764,6 +794,14 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"v_acerto_historico": {
+                  Row: {
+                    "acerto_id": number,"custo_reembolso": number | null,"data": string,"loja_id": number,"lucro": number | null,"lucro_quem_produz": number | null,"lucro_quem_vende": number | null,"observacoes": string | null,"receita": number | null,"vendas": number | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    
+                  ]
                 },"v_compra_acabamento": {
                   Row: {
                     "acabamento": string,"acabamento_id": number,"data": string,"id": number,"link_anuncio": string | null,"loja_id": number,"preco_unit": number | null,"qtd": number,"valor_pago": number | null
@@ -815,6 +853,14 @@ isOneToOne: false
                 },"v_dashboard_mensal": {
                   Row: {
                     "faturamento": number | null,"itens": number | null,"loja_id": number,"lucro": number | null,"mes": string | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    
+                  ]
+                },"v_encomenda_resumo": {
+                  Row: {
+                    "cliente_nome": string,"contato": string | null,"data_pedido": string,"encomenda_id": number,"loja_id": number,"observacoes": string | null,"pecas": number | null,"pecas_prontas": number | null,"prazo": string | null,"saldo": number | null,"sinal_pago": number,"status": Database["beads"]['Enums']["status_encomenda"],"total_itens": number | null
                   }
                   ComputedFields: never
                   Relationships: [
@@ -878,6 +924,12 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "encomenda"
       referencedColumns: ["id"]
+    },{
+      foreignKeyName: "lote_producao_encomenda_id_fkey"
+      columns: ["encomenda_id"]
+isOneToOne: false
+      referencedRelation: "v_encomenda_resumo"
+      referencedColumns: ["encomenda_id"]
     },{
       foreignKeyName: "lote_producao_produto_id_fkey"
       columns: ["produto_id"]
@@ -972,6 +1024,68 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"v_venda_lista": {
+                  Row: {
+                    "acerto_id": number | null,"canal": Database["beads"]['Enums']["canal_venda"],"custo": number | null,"data": string,"encomenda_id": number | null,"evento_id": number | null,"forma_pagamento": string | null,"loja_id": number,"lucro": number | null,"nome_produto": string | null,"preco_unit": number,"produto_id": number,"qtd": number,"receita": number | null,"taxa_valor": number,"venda_id": number
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "venda_acerto_id_fkey"
+      columns: ["acerto_id"]
+isOneToOne: false
+      referencedRelation: "v_acerto_historico"
+      referencedColumns: ["acerto_id"]
+    },{
+      foreignKeyName: "venda_encomenda_id_fkey"
+      columns: ["encomenda_id"]
+isOneToOne: false
+      referencedRelation: "encomenda"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "venda_encomenda_id_fkey"
+      columns: ["encomenda_id"]
+isOneToOne: false
+      referencedRelation: "v_encomenda_resumo"
+      referencedColumns: ["encomenda_id"]
+    },{
+      foreignKeyName: "venda_evento_id_fkey"
+      columns: ["evento_id"]
+isOneToOne: false
+      referencedRelation: "v_evento_resultado"
+      referencedColumns: ["evento_id"]
+    },{
+      foreignKeyName: "venda_produto_id_fkey"
+      columns: ["produto_id"]
+isOneToOne: false
+      referencedRelation: "produto"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "venda_produto_id_fkey"
+      columns: ["produto_id"]
+isOneToOne: false
+      referencedRelation: "v_produto_estoque"
+      referencedColumns: ["produto_id"]
+    },{
+      foreignKeyName: "venda_produto_id_fkey"
+      columns: ["produto_id"]
+isOneToOne: false
+      referencedRelation: "v_produto_preco"
+      referencedColumns: ["produto_id"]
+    },{
+      foreignKeyName: "venda_produto_id_fkey"
+      columns: ["produto_id"]
+isOneToOne: false
+      referencedRelation: "v_produto_ranking"
+      referencedColumns: ["produto_id"]
+    },{
+      foreignKeyName: "venda_produto_id_fkey"
+      columns: ["produto_id"]
+isOneToOne: false
+      referencedRelation: "v_produto_tempo"
+      referencedColumns: ["produto_id"]
+    }
+                  ]
                 },"v_venda_resultado": {
                   Row: {
                     "acerto_id": number | null,"canal": Database["beads"]['Enums']["canal_venda"],"custo": number | null,"custo_unit": number,"data": string,"encomenda_id": number | null,"evento_id": number | null,"forma_pagamento_id": number | null,"id": number,"loja_id": number,"lucro": number | null,"mes": string | null,"preco_unit": number,"produto_id": number,"qtd": number,"receita": number | null,"taxa_valor": number,"vendido_por": string | null
@@ -985,11 +1099,23 @@ isOneToOne: false
                          }
                         Relationships: [
                     {
+      foreignKeyName: "venda_acerto_id_fkey"
+      columns: ["acerto_id"]
+isOneToOne: false
+      referencedRelation: "v_acerto_historico"
+      referencedColumns: ["acerto_id"]
+    },{
       foreignKeyName: "venda_encomenda_id_fkey"
       columns: ["encomenda_id"]
 isOneToOne: false
       referencedRelation: "encomenda"
       referencedColumns: ["id"]
+    },{
+      foreignKeyName: "venda_encomenda_id_fkey"
+      columns: ["encomenda_id"]
+isOneToOne: false
+      referencedRelation: "v_encomenda_resumo"
+      referencedColumns: ["encomenda_id"]
     },{
       foreignKeyName: "venda_evento_id_fkey"
       columns: ["evento_id"]
@@ -1036,6 +1162,12 @@ isOneToOne: false
                            },
 "concluir_lote":
 { Args: { "p_lote_id": number }; Returns: undefined
+                           },
+"desfazer_acerto":
+{ Args: { "p_acerto_id": number }; Returns: undefined
+                           },
+"entregar_encomenda":
+{ Args: { "p_encomenda_id": number,"p_forma_pagamento_id": number }; Returns: number
                            },
 "fechar_acerto":
 { Args: { "p_obs"?: string }; Returns: number

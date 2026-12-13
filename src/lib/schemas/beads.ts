@@ -181,3 +181,73 @@ export const formaPagamentoSchema = z.object({
   ativo: z.boolean(),
 });
 export type FormaPagamentoInput = z.infer<typeof formaPagamentoSchema>;
+
+// ---------- Etapa (e): vendas, feiras, encomendas ----------
+export const CANAIS = ["feira", "whatsapp", "instagram", "marketplace", "encomenda"] as const;
+export const ROTULO_CANAL: Record<(typeof CANAIS)[number], string> = {
+  feira: "Feira",
+  whatsapp: "WhatsApp",
+  instagram: "Instagram",
+  marketplace: "Shopee/ML/Amazon",
+  encomenda: "Encomenda",
+};
+
+export const vendaSchema = z.object({
+  itens: z
+    .array(z.object({ produto_id: num().int().positive(), qtd: num().int().positive(), preco_unit: num().min(0, "Preço inválido") }))
+    .min(1, "Adicione pelo menos um produto"),
+  forma_pagamento_id: num("Escolha a forma de pagamento").int().positive("Escolha a forma de pagamento"),
+  canal: z.enum(CANAIS),
+  evento_id: num().int().positive().optional(),
+});
+export type VendaInput = z.infer<typeof vendaSchema>;
+
+export const eventoSchema = z.object({
+  nome: z.string().trim().min(1, "Dê um nome").max(80),
+  data: z.iso.date("Data inválida"),
+  local: textoOpcional,
+  taxa_fixa: num().min(0),
+  taxa_pct: num().min(0).max(100),
+  outros_custos: num().min(0),
+  observacoes: textoOpcional,
+});
+export type EventoInput = z.infer<typeof eventoSchema>;
+
+export const eventoItensSchema = z.object({
+  itens: z
+    .array(z.object({ produto_id: num("Escolha").int().positive("Escolha"), qtd_levada: num().int().min(0) }))
+    .refine((l) => new Set(l.map((i) => i.produto_id)).size === l.length, "Cada produto só uma vez"),
+});
+export type EventoItensInput = z.infer<typeof eventoItensSchema>;
+
+export const STATUS_ENCOMENDA = ["orcamento", "confirmada", "em_producao", "pronta", "entregue", "cancelada"] as const;
+export const ROTULO_STATUS_ENCOMENDA: Record<(typeof STATUS_ENCOMENDA)[number], string> = {
+  orcamento: "Orçamento",
+  confirmada: "Confirmada",
+  em_producao: "Em produção",
+  pronta: "Pronta",
+  entregue: "Entregue",
+  cancelada: "Cancelada",
+};
+
+export const encomendaSchema = z.object({
+  cliente_nome: z.string().trim().min(1, "Nome do cliente").max(80),
+  contato: textoOpcional,
+  data_pedido: z.iso.date("Data inválida"),
+  prazo: z.iso.date("Data inválida").optional().or(z.literal("")),
+  sinal_pago: num().min(0),
+  observacoes: textoOpcional,
+  itens: z
+    .array(
+      z
+        .object({
+          produto_id: num().int().positive().optional(),
+          descricao: textoOpcional,
+          qtd: num().int().positive("Maior que zero"),
+          preco_unit: num().min(0),
+        })
+        .refine((i) => i.produto_id || i.descricao, "Escolha um produto ou descreva o item"),
+    )
+    .min(1, "Adicione pelo menos um item"),
+});
+export type EncomendaInput = z.infer<typeof encomendaSchema>;

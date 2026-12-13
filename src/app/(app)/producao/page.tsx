@@ -12,12 +12,13 @@ export default async function ProducaoPage({ searchParams }: PageProps<"/produca
   const loja = await exigirLoja();
   const verTodos = (await searchParams).todos === "1";
   const beads = (await createClient()).schema("beads");
-  const [lotes, produtos, cfg] = await Promise.all([
+  const [lotes, produtos, cfg, encomendas] = await Promise.all([
     beads.from("v_lote_lista").select("*").order("data", { ascending: false }).order("lote_id", { ascending: false }).limit(verTodos ? 500 : 100),
     beads.from("v_produto_preco").select("produto_id, nome_produto").order("nome_produto"),
     beads.from("configuracao").select("perc_perda_padrao").eq("loja_id", loja.id).single(),
+    beads.from("encomenda").select("id, cliente_nome").in("status", ["orcamento", "confirmada", "em_producao"]).order("id"),
   ]);
-  const erro = lotes.error ?? produtos.error ?? cfg.error;
+  const erro = lotes.error ?? produtos.error ?? cfg.error ?? encomendas.error;
   if (erro) throw erro;
 
   const colunas = STATUS_LOTE.filter((s) => s !== "cancelado" && (verTodos || s !== "pronto"));
@@ -33,6 +34,7 @@ export default async function ProducaoPage({ searchParams }: PageProps<"/produca
         <div className="pt-4">
           <LoteForm
             produtos={(produtos.data ?? []).map((p) => ({ id: p.produto_id!, nome: p.nome_produto! }))}
+            encomendas={(encomendas.data ?? []).map((e) => ({ id: e.id, nome: `#${e.id} ${e.cliente_nome}` }))}
             valores={{ data: hojeISO(), qtd: 1 }}
             perdaPadraoPct={Math.round(Number(cfg.data?.perc_perda_padrao ?? 0) * 100)}
           />
