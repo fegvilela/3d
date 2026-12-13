@@ -10,6 +10,7 @@ import {
   Shapes,
   ShoppingBag,
   Store,
+  Tags,
   type LucideIcon,
 } from "lucide-react";
 
@@ -22,6 +23,7 @@ export const NAV: NavItem[] = [
   { href: "/cores", label: "Cores", icon: Palette, mobile: true },
   { href: "/acabamentos", label: "Acabamentos", icon: Package },
   { href: "/modelos", label: "Modelos", icon: Shapes },
+  { href: "/produtos", label: "Produtos", icon: Tags },
   { href: "/estoque", label: "Estoque", icon: Boxes },
   { href: "/feiras", label: "Feiras", icon: Store },
   { href: "/encomendas", label: "Encomendas", icon: ClipboardList },

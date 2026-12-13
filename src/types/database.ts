@@ -311,6 +311,12 @@ isOneToOne: false
       foreignKeyName: "modelo_cor_modelo_id_fkey"
       columns: ["modelo_id"]
 isOneToOne: false
+      referencedRelation: "v_modelo_resumo"
+      referencedColumns: ["modelo_id"]
+    },{
+      foreignKeyName: "modelo_cor_modelo_id_fkey"
+      columns: ["modelo_id"]
+isOneToOne: false
       referencedRelation: "v_produto_preco"
       referencedColumns: ["modelo_id"]
     }
@@ -333,6 +339,12 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "modelo"
       referencedColumns: ["id"]
+    },{
+      foreignKeyName: "modelo_variacao_modelo_id_fkey"
+      columns: ["modelo_id"]
+isOneToOne: false
+      referencedRelation: "v_modelo_resumo"
+      referencedColumns: ["modelo_id"]
     },{
       foreignKeyName: "modelo_variacao_modelo_id_fkey"
       columns: ["modelo_id"]
@@ -806,6 +818,20 @@ isOneToOne: false
       referencedColumns: ["produto_id"]
     }
                   ]
+                },"v_modelo_resumo": {
+                  Row: {
+                    "altura": number | null,"ativo": boolean,"complexidade": Database["beads"]['Enums']["complexidade"],"foto_path": string | null,"largura": number | null,"loja_id": number,"modelo_id": number,"nome": string,"produtos": number | null,"total_beads": number | null,"variacoes": number | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                           "altura"?: number | null,"ativo"?: boolean | null,"complexidade"?: Database["beads"]['Enums']["complexidade"] | null,"foto_path"?: string | null,"largura"?: number | null,"loja_id"?: number | null,"modelo_id"?: number | null,"nome"?: string | null,"produtos"?: never,"total_beads"?: never,"variacoes"?: never
+                         }
+                        Update: {
+                           "altura"?: number | null,"ativo"?: boolean | null,"complexidade"?: Database["beads"]['Enums']["complexidade"] | null,"foto_path"?: string | null,"largura"?: number | null,"loja_id"?: number | null,"modelo_id"?: number | null,"nome"?: string | null,"produtos"?: never,"total_beads"?: never,"variacoes"?: never
+                         }
+                        Relationships: [
+                    
+                  ]
                 },"v_produto_estoque": {
                   Row: {
                     "estoque": number | null,"loja_id": number,"nome_produto": string | null,"produto_id": number,"tipo": Database["beads"]['Enums']["tipo_produto"]
@@ -916,6 +942,15 @@ isOneToOne: false
                            },
 "reabrir_lote":
 { Args: { "p_lote_id": number }; Returns: undefined
+                           },
+"salvar_acabamentos_produto":
+{ Args: { "p_itens": Json,"p_produto_id": number }; Returns: undefined
+                           },
+"salvar_receita":
+{ Args: { "p_itens": Json,"p_modelo_id": number }; Returns: undefined
+                           },
+"salvar_variacao":
+{ Args: { "p_modelo_id": number,"p_nome": string,"p_trocas": Json,"p_variacao_id": number }; Returns: number
                            }
           }
           Enums: {
