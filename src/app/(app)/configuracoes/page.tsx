@@ -2,10 +2,11 @@ import { createClient } from "@/lib/supabase/server";
 import { exigirLoja, getSessao } from "@/lib/dal";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { formatBRL, formatPct } from "@/lib/format";
 import { sair } from "@/app/(auth)/login/actions";
 import { MembroForm } from "./membro-form";
 import { ExemploButton } from "./exemplo-button";
+import { ConfigForm } from "./config-form";
+import { FormaForm } from "./forma-form";
 
 export default async function ConfiguracoesPage() {
   const [loja, sessao] = await Promise.all([exigirLoja(), getSessao()]);
@@ -14,7 +15,7 @@ export default async function ConfiguracoesPage() {
   const [membros, cfg, formas] = await Promise.all([
     supabase.schema("core").rpc("membros_da_loja"),
     supabase.schema("beads").from("configuracao").select("*").eq("loja_id", loja.id).single(),
-    supabase.schema("core").from("forma_pagamento").select("id, nome, taxa_perc, taxa_fixa").order("id"),
+    supabase.schema("core").from("forma_pagamento").select("id, nome, taxa_perc, taxa_fixa, ativo").order("id"),
   ]);
   const erro = membros.error ?? cfg.error ?? formas.error;
   if (erro) throw erro;
@@ -47,34 +48,34 @@ export default async function ConfiguracoesPage() {
         )}
       </Card>
 
-      <Card className="flex flex-col gap-2 text-sm">
+      <Card className="flex flex-col gap-3">
         <h2 className="font-semibold">Valores padrão</h2>
-        <p className="text-muted-foreground">A edição destes valores chega na etapa (d), junto com a precificação.</p>
-        <dl className="grid grid-cols-2 gap-x-4 gap-y-1">
-          <dt>Valor da hora</dt>
-          <dd className="text-right">{formatBRL(c.valor_hora)}</dd>
-          <dt>Perda padrão</dt>
-          <dd className="text-right">{formatPct(c.perc_perda_padrao)}</dd>
-          <dt>Indiretos</dt>
-          <dd className="text-right">
-            {c.indireto_tipo === "fixo" ? formatBRL(c.indireto_valor) : formatPct(c.indireto_valor)}
-          </dd>
-          <dt>Taxa de venda (preço sugerido)</dt>
-          <dd className="text-right">{formatPct(c.taxa_venda_padrao)}</dd>
-          <dt>Margem padrão</dt>
-          <dd className="text-right">{formatPct(c.margem_padrao)}</dd>
-          <dt>Divisão do lucro (quem vende)</dt>
-          <dd className="text-right">{formatPct(c.divisao_lucro_perc)}</dd>
-        </dl>
-        <h3 className="mt-2 font-semibold">Formas de pagamento</h3>
-        <ul className="grid grid-cols-2 gap-x-4 gap-y-1">
-          {formas.data?.map((f) => (
-            <li key={f.id} className="contents">
-              <span>{f.nome}</span>
-              <span className="text-right">{formatPct(f.taxa_perc)}</span>
-            </li>
-          ))}
-        </ul>
+        <ConfigForm
+          valores={{
+            valor_hora: Number(c.valor_hora),
+            perc_perda_pct: Number(c.perc_perda_padrao) * 100,
+            indireto_tipo: c.indireto_tipo as "fixo" | "percentual",
+            indireto_valor: c.indireto_tipo === "fixo" ? Number(c.indireto_valor) : Number(c.indireto_valor) * 100,
+            taxa_venda_pct: Number(c.taxa_venda_padrao) * 100,
+            margem_pct: Number(c.margem_padrao) * 100,
+            divisao_lucro_pct: Number(c.divisao_lucro_perc) * 100,
+            beads_por_grama_5mm: Number(c.beads_por_grama_5mm),
+            beads_por_grama_2_6mm: Number(c.beads_por_grama_2_6mm),
+          }}
+        />
+      </Card>
+
+      <Card className="flex flex-col gap-3">
+        <h2 className="font-semibold">Formas de pagamento</h2>
+        <p className="text-xs text-muted-foreground">Nome · taxa % · taxa fixa (R$). A taxa é gravada em cada venda.</p>
+        {formas.data?.map((f) => (
+          <FormaForm
+            key={f.id}
+            id={f.id}
+            valores={{ nome: f.nome, taxa_pct: Number(f.taxa_perc) * 100, taxa_fixa: Number(f.taxa_fixa), ativo: f.ativo }}
+          />
+        ))}
+        <FormaForm />
       </Card>
 
       <Card className="flex flex-col gap-3">

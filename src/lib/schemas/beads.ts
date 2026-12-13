@@ -125,3 +125,59 @@ export const produtoAcabamentosSchema = z.object({
     .refine((l) => new Set(l.map((i) => i.acabamento_id)).size === l.length, "Cada acabamento só uma vez"),
 });
 export type ProdutoAcabamentosInput = z.infer<typeof produtoAcabamentosSchema>;
+
+// ---------- Etapa (d): produção e configuração ----------
+export const STATUS_LOTE = ["planejado", "montando", "passando_ferro", "acabamento", "pronto", "cancelado"] as const;
+export const ROTULO_STATUS: Record<(typeof STATUS_LOTE)[number], string> = {
+  planejado: "Planejado",
+  montando: "Montando",
+  passando_ferro: "Passando o ferro",
+  acabamento: "Acabamento",
+  pronto: "Pronto",
+  cancelado: "Cancelado",
+};
+export const ETAPAS = ["separacao", "montagem", "ferro", "acabamento"] as const;
+export const ROTULO_ETAPA: Record<(typeof ETAPAS)[number], string> = {
+  separacao: "Separação de cores",
+  montagem: "Montagem",
+  ferro: "Ferro",
+  acabamento: "Acabamento",
+};
+
+export const loteSchema = z.object({
+  produto_id: num("Escolha o produto").int().positive("Escolha o produto"),
+  qtd: num().int("Use um número inteiro").positive("Maior que zero"),
+  data: z.iso.date("Data inválida"),
+  perc_perda_pct: num().min(0).max(100).optional(),
+  encomenda_id: num().int().positive().optional(),
+  observacoes: textoOpcional,
+});
+export type LoteInput = z.infer<typeof loteSchema>;
+
+export const tempoManualSchema = z.object({
+  etapa: z.enum(ETAPAS),
+  minutos: num().positive("Maior que zero").max(24 * 60, "Mais de 24 h? Confira"),
+});
+export type TempoManualInput = z.infer<typeof tempoManualSchema>;
+
+const pct = num().min(0).max(100);
+export const configSchema = z.object({
+  valor_hora: num().min(0),
+  perc_perda_pct: pct,
+  indireto_tipo: z.enum(["fixo", "percentual"]),
+  indireto_valor: num().min(0),
+  taxa_venda_pct: pct,
+  margem_pct: num().min(0).max(95, "No máximo 95%"),
+  divisao_lucro_pct: pct,
+  beads_por_grama_5mm: num().positive(),
+  beads_por_grama_2_6mm: num().positive(),
+});
+export type ConfigInput = z.infer<typeof configSchema>;
+
+export const formaPagamentoSchema = z.object({
+  nome: z.string().trim().min(1, "Dê um nome").max(40),
+  taxa_pct: pct,
+  taxa_fixa: num().min(0),
+  ativo: z.boolean(),
+});
+export type FormaPagamentoInput = z.infer<typeof formaPagamentoSchema>;

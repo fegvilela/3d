@@ -261,6 +261,18 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "v_lote_custo"
       referencedColumns: ["lote_id"]
+    },{
+      foreignKeyName: "lote_tempo_lote_id_fkey"
+      columns: ["lote_id"]
+isOneToOne: false
+      referencedRelation: "v_lote_lista"
+      referencedColumns: ["lote_id"]
+    },{
+      foreignKeyName: "lote_tempo_lote_id_fkey"
+      columns: ["lote_id"]
+isOneToOne: false
+      referencedRelation: "v_lote_necessidade"
+      referencedColumns: ["lote_id"]
     }
                   ]
                 },"modelo": {
@@ -389,6 +401,18 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "v_lote_custo"
       referencedColumns: ["lote_id"]
+    },{
+      foreignKeyName: "movimento_acabamento_lote_id_fkey"
+      columns: ["lote_id"]
+isOneToOne: false
+      referencedRelation: "v_lote_lista"
+      referencedColumns: ["lote_id"]
+    },{
+      foreignKeyName: "movimento_acabamento_lote_id_fkey"
+      columns: ["lote_id"]
+isOneToOne: false
+      referencedRelation: "v_lote_necessidade"
+      referencedColumns: ["lote_id"]
     }
                   ]
                 },"movimento_bead": {
@@ -439,18 +463,30 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "v_lote_custo"
       referencedColumns: ["lote_id"]
+    },{
+      foreignKeyName: "movimento_bead_lote_id_fkey"
+      columns: ["lote_id"]
+isOneToOne: false
+      referencedRelation: "v_lote_lista"
+      referencedColumns: ["lote_id"]
+    },{
+      foreignKeyName: "movimento_bead_lote_id_fkey"
+      columns: ["lote_id"]
+isOneToOne: false
+      referencedRelation: "v_lote_necessidade"
+      referencedColumns: ["lote_id"]
     }
                   ]
                 },"movimento_produto": {
                   Row: {
-                    "criado_por": string | null,"data": string,"id": number,"loja_id": number,"lote_id": number | null,"origem": Database["beads"]['Enums']["origem_mov"],"produto_id": number,"qtd": number,"venda_id": number | null
+                    "criado_por": string | null,"data": string,"id": number,"loja_id": number,"lote_id": number | null,"obs": string | null,"origem": Database["beads"]['Enums']["origem_mov"],"produto_id": number,"qtd": number,"venda_id": number | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "criado_por"?: string | null,"data"?: string,"id"?: never,"loja_id"?: number,"lote_id"?: number | null,"origem": Database["beads"]['Enums']["origem_mov"],"produto_id": number,"qtd": number,"venda_id"?: number | null
+                    "criado_por"?: string | null,"data"?: string,"id"?: never,"loja_id"?: number,"lote_id"?: number | null,"obs"?: string | null,"origem": Database["beads"]['Enums']["origem_mov"],"produto_id": number,"qtd": number,"venda_id"?: number | null
                   }
                   Update: {
-                    "criado_por"?: string | null,"data"?: string,"id"?: never,"loja_id"?: number,"lote_id"?: number | null,"origem"?: Database["beads"]['Enums']["origem_mov"],"produto_id"?: number,"qtd"?: number,"venda_id"?: number | null
+                    "criado_por"?: string | null,"data"?: string,"id"?: never,"loja_id"?: number,"lote_id"?: number | null,"obs"?: string | null,"origem"?: Database["beads"]['Enums']["origem_mov"],"produto_id"?: number,"qtd"?: number,"venda_id"?: number | null
                   }
                   Relationships: [
                     {
@@ -464,6 +500,18 @@ isOneToOne: false
       columns: ["lote_id"]
 isOneToOne: false
       referencedRelation: "v_lote_custo"
+      referencedColumns: ["lote_id"]
+    },{
+      foreignKeyName: "movimento_produto_lote_id_fkey"
+      columns: ["lote_id"]
+isOneToOne: false
+      referencedRelation: "v_lote_lista"
+      referencedColumns: ["lote_id"]
+    },{
+      foreignKeyName: "movimento_produto_lote_id_fkey"
+      columns: ["lote_id"]
+isOneToOne: false
+      referencedRelation: "v_lote_necessidade"
       referencedColumns: ["lote_id"]
     },{
       foreignKeyName: "movimento_produto_produto_id_fkey"
@@ -818,6 +866,58 @@ isOneToOne: false
       referencedColumns: ["produto_id"]
     }
                   ]
+                },"v_lote_lista": {
+                  Row: {
+                    "concluido_em": string | null,"data": string,"encomenda_id": number | null,"loja_id": number,"lote_id": number,"minutos_total": number | null,"nome_produto": string | null,"observacoes": string | null,"perc_perda": number | null,"produto_id": number,"qtd": number,"rodando": boolean | null,"status": Database["beads"]['Enums']["status_lote"]
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "lote_producao_encomenda_id_fkey"
+      columns: ["encomenda_id"]
+isOneToOne: false
+      referencedRelation: "encomenda"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "lote_producao_produto_id_fkey"
+      columns: ["produto_id"]
+isOneToOne: false
+      referencedRelation: "produto"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "lote_producao_produto_id_fkey"
+      columns: ["produto_id"]
+isOneToOne: false
+      referencedRelation: "v_produto_estoque"
+      referencedColumns: ["produto_id"]
+    },{
+      foreignKeyName: "lote_producao_produto_id_fkey"
+      columns: ["produto_id"]
+isOneToOne: false
+      referencedRelation: "v_produto_preco"
+      referencedColumns: ["produto_id"]
+    },{
+      foreignKeyName: "lote_producao_produto_id_fkey"
+      columns: ["produto_id"]
+isOneToOne: false
+      referencedRelation: "v_produto_ranking"
+      referencedColumns: ["produto_id"]
+    },{
+      foreignKeyName: "lote_producao_produto_id_fkey"
+      columns: ["produto_id"]
+isOneToOne: false
+      referencedRelation: "v_produto_tempo"
+      referencedColumns: ["produto_id"]
+    }
+                  ]
+                },"v_lote_necessidade": {
+                  Row: {
+                    "cor": string,"cor_id": number | null,"estoque": number | null,"hex": string,"loja_id": number,"lote_id": number,"necessario": number | null,"suficiente": boolean | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    
+                  ]
                 },"v_modelo_resumo": {
                   Row: {
                     "altura": number | null,"ativo": boolean,"complexidade": Database["beads"]['Enums']["complexidade"],"foto_path": string | null,"largura": number | null,"loja_id": number,"modelo_id": number,"nome": string,"produtos": number | null,"total_beads": number | null,"variacoes": number | null
@@ -939,6 +1039,12 @@ isOneToOne: false
                            },
 "fechar_acerto":
 { Args: { "p_obs"?: string }; Returns: number
+                           },
+"iniciar_cronometro":
+{ Args: { "p_etapa": Database["beads"]['Enums']["etapa_lote"],"p_lote_id": number }; Returns: number
+                           },
+"parar_cronometro":
+{ Args: Record<PropertyKey, never>; Returns: undefined
                            },
 "reabrir_lote":
 { Args: { "p_lote_id": number }; Returns: undefined

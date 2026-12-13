@@ -5,6 +5,22 @@ export function hojeISO() {
 
 export function formatData(iso: string | null | undefined) {
   if (!iso) return "—";
-  const [a, m, d] = iso.slice(0, 10).split("-");
+  // Timestamp (com hora): converte para o dia em São Paulo. Data pura: só reformata.
+  if (iso.length > 10) {
+    return new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo" }).format(new Date(iso));
+  }
+  const [a, m, d] = iso.split("-");
   return `${d}/${m}/${a}`;
+}
+
+// Data e hora no fuso de São Paulo (para timestamps do banco, que vêm em UTC)
+export function formatDataHora(iso: string | null | undefined) {
+  if (!iso) return "—";
+  return new Intl.DateTimeFormat("pt-BR", {
+    timeZone: "America/Sao_Paulo",
+    day: "2-digit",
+    month: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(new Date(iso));
 }
