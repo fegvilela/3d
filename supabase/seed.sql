@@ -1,7 +1,7 @@
 -- Seed só para o Supabase local (supabase db reset).
 -- Cria a conta de teste teste@magiaembits.local / senha123, a loja e os dados de exemplo.
 -- No Supabase de produção não rode este arquivo: crie a conta pelo app e use o botão
--- "Carregar dados de exemplo" (ou select beads.carregar_exemplo(); logado).
+-- "Carregar dados de exemplo" (ou select beads.carregar_exemplo();
 
 insert into auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at,
                         raw_app_meta_data, raw_user_meta_data, created_at, updated_at,
@@ -19,3 +19,4 @@ select set_config('request.jwt.claims', '{"sub":"11111111-1111-1111-1111-1111111
 select set_config('request.jwt.claim.sub', '11111111-1111-1111-1111-111111111111', false);
 select core.criar_loja('Magia em Bits');
 select beads.carregar_exemplo();
+select impressao3d.carregar_exemplo();

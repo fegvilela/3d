@@ -20,7 +20,7 @@ export const getLoja = cache(async () => {
   const { data, error } = await supabase
     .schema("core")
     .from("loja")
-    .select("id, nome")
+    .select("id, nome, divisao_lucro_perc")
     .order("id")
     .limit(1)
     .maybeSingle();

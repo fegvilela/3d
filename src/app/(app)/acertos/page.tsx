@@ -11,16 +11,15 @@ import { desfazerAcerto } from "./actions";
 export default async function AcertosPage() {
   const loja = await exigirLoja();
   const beads = (await createClient()).schema("beads");
-  const [aberto, historico, vendas, cfg] = await Promise.all([
+  const [aberto, historico, vendas] = await Promise.all([
     beads.from("v_acerto_aberto").select("*").maybeSingle(),
     beads.from("v_acerto_historico").select("*").order("data", { ascending: false }).order("acerto_id", { ascending: false }),
     beads.from("v_venda_lista").select("*").is("acerto_id", null).order("data", { ascending: false }),
-    beads.from("configuracao").select("divisao_lucro_perc").eq("loja_id", loja.id).single(),
   ]);
-  const erro = aberto.error ?? historico.error ?? vendas.error ?? cfg.error;
+  const erro = aberto.error ?? historico.error ?? vendas.error;
   if (erro) throw erro;
   const a = aberto.data;
-  const div = Number(cfg.data?.divisao_lucro_perc ?? 0.5);
+  const div = Number(loja.divisao_lucro_perc ?? 0.5); // % da loja (beads + 3D)
 
   const linha = (rotulo: string, valor: string, forte = false) => (
     <div className="flex justify-between">

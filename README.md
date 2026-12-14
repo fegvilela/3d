@@ -13,11 +13,21 @@ App para controlar a produção de pixel art com beads: cores e estoque, modelos
 | e | Vendas, feiras, encomendas e acertos | ✅ |
 | f | Dashboard | ✅ |
 
+### Impressão 3D (mesmo app, schema `impressao3d`)
+
+| Etapa | Conteúdo | Status |
+| --- | --- | --- |
+| 3D-a | Migrations do `impressao3d`, vendas/feiras/acertos unificados no `core`, exemplo | ✅ |
+| 3D-b | Projetos: lista, editor (plates, filamentos, mão de obra, extras), cálculo ao vivo, configurações 3D | — |
+| 3D-c | Orçamentos (texto para WhatsApp e PNG) | — |
+| 3D-d | Estoque, vendas, feiras e acertos combinados (beads + 3D) | — |
+| 3D-e | Importação dos dados do Artifact | — |
+
 ## Estrutura
 
 ```
 supabase/
-  config.jsonc                         # config do Supabase local (expõe os schemas core e beads)
+  config.jsonc                         # config do Supabase local (expõe os schemas core, beads e impressao3d)
   migrations/
     20261213000001_core.sql            # loja, membros, formas de pagamento, feiras, acertos
     20261213000002_beads_tabelas.sql   # tipos, tabelas e índices da produção de beads
@@ -30,6 +40,13 @@ supabase/
     20261213000009_etapa_d.sql         # cronômetro, necessidade de beads do lote, lista de lotes
     20261213000010_etapa_e.sql         # encomendas (total, entrega), histórico/desfazer acerto, lista de vendas
     20261213000011_etapa_f.sql         # v_dashboard_mes e v_produto_desempenho
+    20261214000001_impressao3d_tabelas.sql  # 3D: configuração, canais, filamentos, projetos, plates, orçamentos, vendas, estoque
+    20261214000002_impressao3d_views.sql    # 3D: custo/preço (v_projeto_custo), preço por canal, orçamento, estoque, vendas
+    20261214000003_impressao3d_funcoes.sql  # 3D: triggers (custo congelado, snapshot, estoque), aprovar_orcamento, duplicar_projeto
+    20261214000004_impressao3d_rls.sql      # 3D: RLS por loja
+    20261214000005_core_vendas_unificadas.sql  # % de divisão em core.loja, core.v_venda (beads ∪ 3D), acerto/feira combinados
+    20261214000006_impressao3d_exemplo.sql  # 3D: impressao3d.carregar_exemplo()
+  tests/impressao3d_etapa_a.sql        # teste SQL da etapa 3D-a (roda em transação e desfaz)
   seed.sql                             # SÓ para o Supabase local: conta de teste + exemplo
 src/
   proxy.ts                             # (antigo middleware) renova a sessão e protege as rotas
@@ -67,7 +84,7 @@ Nenhuma chave secreta é usada pelo app: tudo passa pelo RLS.
 
 ## Rodar as migrations no Supabase (mesmo projeto do app 3D)
 
-As tabelas ficam nos schemas `core` e `beads`, então não conflitam com o que já existe em `public`.
+As tabelas ficam nos schemas `core`, `beads` e `impressao3d`, então não conflitam com o que já existe em `public`.
 
 ```bash
 npm install
@@ -80,7 +97,7 @@ Sem CLI: cole cada arquivo de `supabase/migrations` no SQL Editor, na ordem.
 
 Depois, no painel do Supabase:
 
-1. **Data API → Exposed schemas**: adicione `core` e `beads`.
+1. **Data API → Exposed schemas**: adicione `core`, `beads` e `impressao3d`.
 2. **Authentication → URL Configuration**: Site URL = URL da Vercel; em Redirect URLs adicione `https://SEU-APP.vercel.app/auth/confirm` e `http://localhost:3000/auth/confirm`.
 3. Não rode `supabase/seed.sql` em produção (ele cria uma conta de teste).
 

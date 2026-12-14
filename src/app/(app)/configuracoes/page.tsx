@@ -58,7 +58,7 @@ export default async function ConfiguracoesPage() {
             indireto_valor: c.indireto_tipo === "fixo" ? Number(c.indireto_valor) : Number(c.indireto_valor) * 100,
             taxa_venda_pct: Number(c.taxa_venda_padrao) * 100,
             margem_pct: Number(c.margem_padrao) * 100,
-            divisao_lucro_pct: Number(c.divisao_lucro_perc) * 100,
+            divisao_lucro_pct: Number(loja.divisao_lucro_perc) * 100,
             beads_por_grama_5mm: Number(c.beads_por_grama_5mm),
             beads_por_grama_2_6mm: Number(c.beads_por_grama_2_6mm),
           }}

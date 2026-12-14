@@ -46,13 +46,17 @@ export async function salvarConfig(input: ConfigInput): Promise<{ erro?: string;
       indireto_valor: d.indireto_tipo === "percentual" ? d.indireto_valor / 100 : d.indireto_valor,
       taxa_venda_padrao: d.taxa_venda_pct / 100,
       margem_padrao: d.margem_pct / 100,
-      divisao_lucro_perc: d.divisao_lucro_pct / 100,
       beads_por_grama_5mm: d.beads_por_grama_5mm,
       beads_por_grama_2_6mm: d.beads_por_grama_2_6mm,
       atualizado_em: new Date().toISOString(),
     })
     .eq("loja_id", loja.id);
   if (error) return { erro: error.message };
+  // A divisão do lucro é da loja (vale para beads e 3D)
+  const div = await (await createClient())
+    .schema("core")
+    .rpc("definir_divisao_lucro", { p_perc: d.divisao_lucro_pct / 100, p_loja_id: loja.id });
+  if (div.error) return { erro: div.error.message };
   revalidatePath("/", "layout");
   return { ok: "Configurações salvas. Os preços sugeridos já foram recalculados." };
 }

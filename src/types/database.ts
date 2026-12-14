@@ -47,14 +47,14 @@ isOneToOne: false
                   ]
                 },"configuracao": {
                   Row: {
-                    "atualizado_em": string,"beads_por_grama_2_6mm": number,"beads_por_grama_5mm": number,"divisao_lucro_perc": number,"indireto_tipo": string,"indireto_valor": number,"loja_id": number,"margem_padrao": number,"perc_perda_padrao": number,"taxa_venda_padrao": number,"valor_hora": number
+                    "atualizado_em": string,"beads_por_grama_2_6mm": number,"beads_por_grama_5mm": number,"indireto_tipo": string,"indireto_valor": number,"loja_id": number,"margem_padrao": number,"perc_perda_padrao": number,"taxa_venda_padrao": number,"valor_hora": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "atualizado_em"?: string,"beads_por_grama_2_6mm"?: number,"beads_por_grama_5mm"?: number,"divisao_lucro_perc"?: number,"indireto_tipo"?: string,"indireto_valor"?: number,"loja_id": number,"margem_padrao"?: number,"perc_perda_padrao"?: number,"taxa_venda_padrao"?: number,"valor_hora"?: number
+                    "atualizado_em"?: string,"beads_por_grama_2_6mm"?: number,"beads_por_grama_5mm"?: number,"indireto_tipo"?: string,"indireto_valor"?: number,"loja_id": number,"margem_padrao"?: number,"perc_perda_padrao"?: number,"taxa_venda_padrao"?: number,"valor_hora"?: number
                   }
                   Update: {
-                    "atualizado_em"?: string,"beads_por_grama_2_6mm"?: number,"beads_por_grama_5mm"?: number,"divisao_lucro_perc"?: number,"indireto_tipo"?: string,"indireto_valor"?: number,"loja_id"?: number,"margem_padrao"?: number,"perc_perda_padrao"?: number,"taxa_venda_padrao"?: number,"valor_hora"?: number
+                    "atualizado_em"?: string,"beads_por_grama_2_6mm"?: number,"beads_por_grama_5mm"?: number,"indireto_tipo"?: string,"indireto_valor"?: number,"loja_id"?: number,"margem_padrao"?: number,"perc_perda_padrao"?: number,"taxa_venda_padrao"?: number,"valor_hora"?: number
                   }
                   Relationships: [
                     
@@ -1277,14 +1277,14 @@ isOneToOne: false
           Tables: {
             "acerto": {
                   Row: {
-                    "data": string,"id": number,"loja_id": number,"observacoes": string | null
+                    "data": string,"divisao_lucro_perc": number | null,"id": number,"loja_id": number,"observacoes": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "data"?: string,"id"?: never,"loja_id"?: number,"observacoes"?: string | null
+                    "data"?: string,"divisao_lucro_perc"?: number | null,"id"?: never,"loja_id"?: number,"observacoes"?: string | null
                   }
                   Update: {
-                    "data"?: string,"id"?: never,"loja_id"?: number,"observacoes"?: string | null
+                    "data"?: string,"divisao_lucro_perc"?: number | null,"id"?: never,"loja_id"?: number,"observacoes"?: string | null
                   }
                   Relationships: [
                     {
@@ -1337,14 +1337,14 @@ isOneToOne: false
                   ]
                 },"loja": {
                   Row: {
-                    "criado_em": string,"id": number,"nome": string
+                    "criado_em": string,"divisao_lucro_perc": number,"id": number,"nome": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "criado_em"?: string,"id"?: never,"nome": string
+                    "criado_em"?: string,"divisao_lucro_perc"?: number,"id"?: never,"nome": string
                   }
                   Update: {
-                    "criado_em"?: string,"id"?: never,"nome"?: string
+                    "criado_em"?: string,"divisao_lucro_perc"?: number,"id"?: never,"nome"?: string
                   }
                   Relationships: [
                     
@@ -1372,7 +1372,59 @@ isOneToOne: false
                 }
           }
           Views: {
-            [_ in never]: never
+            "v_acerto_aberto": {
+                  Row: {
+                    "custo_3d": number | null,"custo_beads": number | null,"custo_reembolso": number | null,"divisao_lucro_perc": number,"loja_id": number | null,"lucro": number | null,"lucro_quem_produz": number | null,"lucro_quem_vende": number | null,"receita": number | null,"taxas": number | null,"total_quem_produz": number | null,"unidades": number | null,"vendas": number | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    
+                  ]
+                },"v_acerto_resumo": {
+                  Row: {
+                    "acerto_id": number,"custo_3d": number | null,"custo_beads": number | null,"data": string,"divisao_lucro_perc": number | null,"loja_id": number,"lucro": number | null,"lucro_quem_produz": number | null,"lucro_quem_vende": number | null,"observacoes": string | null,"receita": number | null,"vendas": number | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "acerto_loja_id_fkey"
+      columns: ["loja_id"]
+isOneToOne: false
+      referencedRelation: "loja"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"v_dashboard_mensal": {
+                  Row: {
+                    "app": string | null,"faturamento": number | null,"itens": number | null,"loja_id": number | null,"lucro": number | null,"mes": string | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    
+                  ]
+                },"v_evento_resultado": {
+                  Row: {
+                    "custo_evento": number | null,"data": string,"encerrado": boolean,"evento_id": number,"faturamento": number | null,"faturamento_3d": number | null,"faturamento_beads": number | null,"itens_vendidos": number | null,"local": string | null,"loja_id": number,"lucro_vendas": number | null,"nome": string,"resultado": number | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "evento_loja_id_fkey"
+      columns: ["loja_id"]
+isOneToOne: false
+      referencedRelation: "loja"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"v_venda": {
+                  Row: {
+                    "acerto_id": number | null,"app": string | null,"canal": string | null,"custo": number | null,"data": string | null,"evento_id": number | null,"forma_pagamento_id": number | null,"item": string | null,"loja_id": number | null,"lucro": number | null,"mes": string | null,"preco_unit": number | null,"qtd": number | null,"receita": number | null,"taxa_valor": number | null,"venda_id": number | null,"vendido_por": string | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    
+                  ]
+                }
           }
           Functions: {
             "adicionar_membro":
@@ -1380,6 +1432,15 @@ isOneToOne: false
                            },
 "criar_loja":
 { Args: { "p_nome": string }; Returns: number
+                           },
+"definir_divisao_lucro":
+{ Args: { "p_loja_id"?: number,"p_perc": number }; Returns: undefined
+                           },
+"desfazer_acerto":
+{ Args: { "p_acerto_id": number }; Returns: undefined
+                           },
+"fechar_acerto":
+{ Args: { "p_obs"?: string }; Returns: number
                            },
 "loja_atual":
 { Args: Record<PropertyKey, never>; Returns: number
@@ -1395,6 +1456,565 @@ isOneToOne: false
           }
           Enums: {
             [_ in never]: never
+          }
+          CompositeTypes: {
+            [_ in never]: never
+          }
+        },"impressao3d": {
+          Tables: {
+            "canal": {
+                  Row: {
+                    "ativo": boolean,"id": number,"loja_id": number,"nome": string,"ordem": number,"taxa_fixa": number,"taxa_perc": number,"tipo": Database["impressao3d"]['Enums']["tipo_canal"]
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "ativo"?: boolean,"id"?: never,"loja_id"?: number,"nome": string,"ordem"?: number,"taxa_fixa"?: number,"taxa_perc"?: number,"tipo": Database["impressao3d"]['Enums']["tipo_canal"]
+                  }
+                  Update: {
+                    "ativo"?: boolean,"id"?: never,"loja_id"?: number,"nome"?: string,"ordem"?: number,"taxa_fixa"?: number,"taxa_perc"?: number,"tipo"?: Database["impressao3d"]['Enums']["tipo_canal"]
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"configuracao": {
+                  Row: {
+                    "atualizado_em": string,"energia_hora": number,"filamento_kg": number,"loja_id": number,"mao_obra_hora": number,"maquina_hora": number,"margem_padrao": number,"validade_orcamento_dias": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "atualizado_em"?: string,"energia_hora"?: number,"filamento_kg"?: number,"loja_id": number,"mao_obra_hora"?: number,"maquina_hora"?: number,"margem_padrao"?: number,"validade_orcamento_dias"?: number
+                  }
+                  Update: {
+                    "atualizado_em"?: string,"energia_hora"?: number,"filamento_kg"?: number,"loja_id"?: number,"mao_obra_hora"?: number,"maquina_hora"?: number,"margem_padrao"?: number,"validade_orcamento_dias"?: number
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"filamento": {
+                  Row: {
+                    "ativo": boolean,"hex": string | null,"id": number,"link_anuncio": string | null,"loja_id": number,"marca": string | null,"material": Database["impressao3d"]['Enums']["material_filamento"],"nome": string,"preco_kg": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "ativo"?: boolean,"hex"?: string | null,"id"?: never,"link_anuncio"?: string | null,"loja_id"?: number,"marca"?: string | null,"material"?: Database["impressao3d"]['Enums']["material_filamento"],"nome": string,"preco_kg": number
+                  }
+                  Update: {
+                    "ativo"?: boolean,"hex"?: string | null,"id"?: never,"link_anuncio"?: string | null,"loja_id"?: number,"marca"?: string | null,"material"?: Database["impressao3d"]['Enums']["material_filamento"],"nome"?: string,"preco_kg"?: number
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"movimento_estoque": {
+                  Row: {
+                    "criado_por": string | null,"custo_unit": number | null,"data": string,"id": number,"loja_id": number,"obs": string | null,"origem": Database["impressao3d"]['Enums']["origem_mov"],"projeto_id": number,"qtd": number,"venda_id": number | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "criado_por"?: string | null,"custo_unit"?: number | null,"data"?: string,"id"?: never,"loja_id"?: number,"obs"?: string | null,"origem": Database["impressao3d"]['Enums']["origem_mov"],"projeto_id": number,"qtd": number,"venda_id"?: number | null
+                  }
+                  Update: {
+                    "criado_por"?: string | null,"custo_unit"?: number | null,"data"?: string,"id"?: never,"loja_id"?: number,"obs"?: string | null,"origem"?: Database["impressao3d"]['Enums']["origem_mov"],"projeto_id"?: number,"qtd"?: number,"venda_id"?: number | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "movimento_estoque_projeto_id_fkey"
+      columns: ["projeto_id"]
+isOneToOne: false
+      referencedRelation: "projeto"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "movimento_estoque_projeto_id_fkey"
+      columns: ["projeto_id"]
+isOneToOne: false
+      referencedRelation: "v_estoque"
+      referencedColumns: ["projeto_id"]
+    },{
+      foreignKeyName: "movimento_estoque_projeto_id_fkey"
+      columns: ["projeto_id"]
+isOneToOne: false
+      referencedRelation: "v_projeto_custo"
+      referencedColumns: ["projeto_id"]
+    },{
+      foreignKeyName: "movimento_estoque_projeto_id_fkey"
+      columns: ["projeto_id"]
+isOneToOne: false
+      referencedRelation: "v_projeto_preco_canal"
+      referencedColumns: ["projeto_id"]
+    },{
+      foreignKeyName: "movimento_estoque_venda_id_fkey"
+      columns: ["venda_id"]
+isOneToOne: false
+      referencedRelation: "v_venda_resultado"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "movimento_estoque_venda_id_fkey"
+      columns: ["venda_id"]
+isOneToOne: false
+      referencedRelation: "venda"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"orcamento": {
+                  Row: {
+                    "canal_id": number | null,"cliente_nome": string,"contato": string | null,"criado_em": string,"data_solicitacao": string,"frete": number,"id": number,"loja_id": number,"observacoes": string | null,"origem_id": string | null,"preco_unit": number,"projeto_id": number,"qtd": number,"status": Database["impressao3d"]['Enums']["status_orcamento"],"validade_dias": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "canal_id"?: number | null,"cliente_nome": string,"contato"?: string | null,"criado_em"?: string,"data_solicitacao"?: string,"frete"?: number,"id"?: never,"loja_id"?: number,"observacoes"?: string | null,"origem_id"?: string | null,"preco_unit": number,"projeto_id": number,"qtd"?: number,"status"?: Database["impressao3d"]['Enums']["status_orcamento"],"validade_dias"?: number
+                  }
+                  Update: {
+                    "canal_id"?: number | null,"cliente_nome"?: string,"contato"?: string | null,"criado_em"?: string,"data_solicitacao"?: string,"frete"?: number,"id"?: never,"loja_id"?: number,"observacoes"?: string | null,"origem_id"?: string | null,"preco_unit"?: number,"projeto_id"?: number,"qtd"?: number,"status"?: Database["impressao3d"]['Enums']["status_orcamento"],"validade_dias"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "orcamento_canal_id_fkey"
+      columns: ["canal_id"]
+isOneToOne: false
+      referencedRelation: "canal"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "orcamento_canal_id_fkey"
+      columns: ["canal_id"]
+isOneToOne: false
+      referencedRelation: "v_projeto_preco_canal"
+      referencedColumns: ["canal_id"]
+    },{
+      foreignKeyName: "orcamento_projeto_id_fkey"
+      columns: ["projeto_id"]
+isOneToOne: false
+      referencedRelation: "projeto"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "orcamento_projeto_id_fkey"
+      columns: ["projeto_id"]
+isOneToOne: false
+      referencedRelation: "v_estoque"
+      referencedColumns: ["projeto_id"]
+    },{
+      foreignKeyName: "orcamento_projeto_id_fkey"
+      columns: ["projeto_id"]
+isOneToOne: false
+      referencedRelation: "v_projeto_custo"
+      referencedColumns: ["projeto_id"]
+    },{
+      foreignKeyName: "orcamento_projeto_id_fkey"
+      columns: ["projeto_id"]
+isOneToOne: false
+      referencedRelation: "v_projeto_preco_canal"
+      referencedColumns: ["projeto_id"]
+    }
+                  ]
+                },"plate": {
+                  Row: {
+                    "id": number,"loja_id": number,"minutos": number,"nome": string,"ordem": number,"projeto_id": number,"repeticoes": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: never,"loja_id"?: number,"minutos"?: number,"nome"?: string,"ordem"?: number,"projeto_id": number,"repeticoes"?: number
+                  }
+                  Update: {
+                    "id"?: never,"loja_id"?: number,"minutos"?: number,"nome"?: string,"ordem"?: number,"projeto_id"?: number,"repeticoes"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "plate_projeto_id_fkey"
+      columns: ["projeto_id"]
+isOneToOne: false
+      referencedRelation: "projeto"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "plate_projeto_id_fkey"
+      columns: ["projeto_id"]
+isOneToOne: false
+      referencedRelation: "v_estoque"
+      referencedColumns: ["projeto_id"]
+    },{
+      foreignKeyName: "plate_projeto_id_fkey"
+      columns: ["projeto_id"]
+isOneToOne: false
+      referencedRelation: "v_projeto_custo"
+      referencedColumns: ["projeto_id"]
+    },{
+      foreignKeyName: "plate_projeto_id_fkey"
+      columns: ["projeto_id"]
+isOneToOne: false
+      referencedRelation: "v_projeto_preco_canal"
+      referencedColumns: ["projeto_id"]
+    }
+                  ]
+                },"plate_filamento": {
+                  Row: {
+                    "filamento_id": number | null,"gramas": number,"id": number,"loja_id": number,"material": Database["impressao3d"]['Enums']["material_filamento"],"nome": string | null,"plate_id": number,"preco_kg": number | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "filamento_id"?: number | null,"gramas": number,"id"?: never,"loja_id"?: number,"material"?: Database["impressao3d"]['Enums']["material_filamento"],"nome"?: string | null,"plate_id": number,"preco_kg"?: number | null
+                  }
+                  Update: {
+                    "filamento_id"?: number | null,"gramas"?: number,"id"?: never,"loja_id"?: number,"material"?: Database["impressao3d"]['Enums']["material_filamento"],"nome"?: string | null,"plate_id"?: number,"preco_kg"?: number | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "plate_filamento_filamento_id_fkey"
+      columns: ["filamento_id"]
+isOneToOne: false
+      referencedRelation: "filamento"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "plate_filamento_plate_id_fkey"
+      columns: ["plate_id"]
+isOneToOne: false
+      referencedRelation: "plate"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "plate_filamento_plate_id_fkey"
+      columns: ["plate_id"]
+isOneToOne: false
+      referencedRelation: "v_plate_custo"
+      referencedColumns: ["plate_id"]
+    }
+                  ]
+                },"projeto": {
+                  Row: {
+                    "ativo": boolean,"atualizado_em": string,"canal_id": number | null,"criado_em": string,"energia_hora": number | null,"foto_path": string | null,"id": number,"link_makerworld": string | null,"loja_id": number,"maquina_hora": number | null,"margem_desejada": number | null,"nome": string,"nome_original": string | null,"observacoes": string | null,"origem_id": string | null,"preco_praticado": number | null,"taxa_perc": number | null,"unidades": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "ativo"?: boolean,"atualizado_em"?: string,"canal_id"?: number | null,"criado_em"?: string,"energia_hora"?: number | null,"foto_path"?: string | null,"id"?: never,"link_makerworld"?: string | null,"loja_id"?: number,"maquina_hora"?: number | null,"margem_desejada"?: number | null,"nome": string,"nome_original"?: string | null,"observacoes"?: string | null,"origem_id"?: string | null,"preco_praticado"?: number | null,"taxa_perc"?: number | null,"unidades"?: number
+                  }
+                  Update: {
+                    "ativo"?: boolean,"atualizado_em"?: string,"canal_id"?: number | null,"criado_em"?: string,"energia_hora"?: number | null,"foto_path"?: string | null,"id"?: never,"link_makerworld"?: string | null,"loja_id"?: number,"maquina_hora"?: number | null,"margem_desejada"?: number | null,"nome"?: string,"nome_original"?: string | null,"observacoes"?: string | null,"origem_id"?: string | null,"preco_praticado"?: number | null,"taxa_perc"?: number | null,"unidades"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "projeto_canal_id_fkey"
+      columns: ["canal_id"]
+isOneToOne: false
+      referencedRelation: "canal"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "projeto_canal_id_fkey"
+      columns: ["canal_id"]
+isOneToOne: false
+      referencedRelation: "v_projeto_preco_canal"
+      referencedColumns: ["canal_id"]
+    }
+                  ]
+                },"projeto_extra": {
+                  Row: {
+                    "id": number,"loja_id": number,"nome": string,"projeto_id": number,"qtd_por_unidade": number,"valor_unit": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: never,"loja_id"?: number,"nome": string,"projeto_id": number,"qtd_por_unidade"?: number,"valor_unit"?: number
+                  }
+                  Update: {
+                    "id"?: never,"loja_id"?: number,"nome"?: string,"projeto_id"?: number,"qtd_por_unidade"?: number,"valor_unit"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "projeto_extra_projeto_id_fkey"
+      columns: ["projeto_id"]
+isOneToOne: false
+      referencedRelation: "projeto"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "projeto_extra_projeto_id_fkey"
+      columns: ["projeto_id"]
+isOneToOne: false
+      referencedRelation: "v_estoque"
+      referencedColumns: ["projeto_id"]
+    },{
+      foreignKeyName: "projeto_extra_projeto_id_fkey"
+      columns: ["projeto_id"]
+isOneToOne: false
+      referencedRelation: "v_projeto_custo"
+      referencedColumns: ["projeto_id"]
+    },{
+      foreignKeyName: "projeto_extra_projeto_id_fkey"
+      columns: ["projeto_id"]
+isOneToOne: false
+      referencedRelation: "v_projeto_preco_canal"
+      referencedColumns: ["projeto_id"]
+    }
+                  ]
+                },"projeto_mao_obra": {
+                  Row: {
+                    "id": number,"loja_id": number,"minutos": number,"nome": string,"projeto_id": number,"valor_hora": number | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: never,"loja_id"?: number,"minutos"?: number,"nome": string,"projeto_id": number,"valor_hora"?: number | null
+                  }
+                  Update: {
+                    "id"?: never,"loja_id"?: number,"minutos"?: number,"nome"?: string,"projeto_id"?: number,"valor_hora"?: number | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "projeto_mao_obra_projeto_id_fkey"
+      columns: ["projeto_id"]
+isOneToOne: false
+      referencedRelation: "projeto"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "projeto_mao_obra_projeto_id_fkey"
+      columns: ["projeto_id"]
+isOneToOne: false
+      referencedRelation: "v_estoque"
+      referencedColumns: ["projeto_id"]
+    },{
+      foreignKeyName: "projeto_mao_obra_projeto_id_fkey"
+      columns: ["projeto_id"]
+isOneToOne: false
+      referencedRelation: "v_projeto_custo"
+      referencedColumns: ["projeto_id"]
+    },{
+      foreignKeyName: "projeto_mao_obra_projeto_id_fkey"
+      columns: ["projeto_id"]
+isOneToOne: false
+      referencedRelation: "v_projeto_preco_canal"
+      referencedColumns: ["projeto_id"]
+    }
+                  ]
+                },"venda": {
+                  Row: {
+                    "acerto_id": number | null,"baixa_estoque": boolean,"canal_id": number | null,"cliente": string | null,"custo_unit": number | null,"data": string,"evento_id": number | null,"forma_pagamento_id": number | null,"id": number,"loja_id": number,"orcamento_id": number | null,"origem_id": string | null,"preco_unit": number,"projeto_id": number,"qtd": number,"taxa_valor": number,"vendido_por": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "acerto_id"?: number | null,"baixa_estoque"?: boolean,"canal_id"?: number | null,"cliente"?: string | null,"custo_unit"?: number | null,"data"?: string,"evento_id"?: number | null,"forma_pagamento_id"?: number | null,"id"?: never,"loja_id"?: number,"orcamento_id"?: number | null,"origem_id"?: string | null,"preco_unit": number,"projeto_id": number,"qtd": number,"taxa_valor"?: number,"vendido_por"?: string | null
+                  }
+                  Update: {
+                    "acerto_id"?: number | null,"baixa_estoque"?: boolean,"canal_id"?: number | null,"cliente"?: string | null,"custo_unit"?: number | null,"data"?: string,"evento_id"?: number | null,"forma_pagamento_id"?: number | null,"id"?: never,"loja_id"?: number,"orcamento_id"?: number | null,"origem_id"?: string | null,"preco_unit"?: number,"projeto_id"?: number,"qtd"?: number,"taxa_valor"?: number,"vendido_por"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "venda_canal_id_fkey"
+      columns: ["canal_id"]
+isOneToOne: false
+      referencedRelation: "canal"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "venda_canal_id_fkey"
+      columns: ["canal_id"]
+isOneToOne: false
+      referencedRelation: "v_projeto_preco_canal"
+      referencedColumns: ["canal_id"]
+    },{
+      foreignKeyName: "venda_orcamento_id_fkey"
+      columns: ["orcamento_id"]
+isOneToOne: false
+      referencedRelation: "orcamento"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "venda_orcamento_id_fkey"
+      columns: ["orcamento_id"]
+isOneToOne: false
+      referencedRelation: "v_orcamento"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "venda_projeto_id_fkey"
+      columns: ["projeto_id"]
+isOneToOne: false
+      referencedRelation: "projeto"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "venda_projeto_id_fkey"
+      columns: ["projeto_id"]
+isOneToOne: false
+      referencedRelation: "v_estoque"
+      referencedColumns: ["projeto_id"]
+    },{
+      foreignKeyName: "venda_projeto_id_fkey"
+      columns: ["projeto_id"]
+isOneToOne: false
+      referencedRelation: "v_projeto_custo"
+      referencedColumns: ["projeto_id"]
+    },{
+      foreignKeyName: "venda_projeto_id_fkey"
+      columns: ["projeto_id"]
+isOneToOne: false
+      referencedRelation: "v_projeto_preco_canal"
+      referencedColumns: ["projeto_id"]
+    }
+                  ]
+                }
+          }
+          Views: {
+            "v_estoque": {
+                  Row: {
+                    "custo_atual_projeto": number | null,"custo_medio_estoque": number | null,"entradas": number | null,"loja_id": number,"nome": string,"preco_praticado": number | null,"projeto_id": number,"saidas": number | null,"saldo": number | null,"valor_em_estoque": number | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    
+                  ]
+                },"v_orcamento": {
+                  Row: {
+                    "canal": string | null,"canal_id": number | null,"cliente_nome": string,"contato": string | null,"criado_em": string,"data_solicitacao": string,"frete": number,"id": number,"loja_id": number,"observacoes": string | null,"origem_id": string | null,"preco_unit": number,"projeto": string,"projeto_id": number,"qtd": number,"status": Database["impressao3d"]['Enums']["status_orcamento"],"subtotal": number | null,"tipo_canal": Database["impressao3d"]['Enums']["tipo_canal"] | null,"total": number | null,"validade_dias": number,"valido_ate": string | null,"vencido": boolean | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "orcamento_canal_id_fkey"
+      columns: ["canal_id"]
+isOneToOne: false
+      referencedRelation: "canal"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "orcamento_canal_id_fkey"
+      columns: ["canal_id"]
+isOneToOne: false
+      referencedRelation: "v_projeto_preco_canal"
+      referencedColumns: ["canal_id"]
+    },{
+      foreignKeyName: "orcamento_projeto_id_fkey"
+      columns: ["projeto_id"]
+isOneToOne: false
+      referencedRelation: "projeto"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "orcamento_projeto_id_fkey"
+      columns: ["projeto_id"]
+isOneToOne: false
+      referencedRelation: "v_estoque"
+      referencedColumns: ["projeto_id"]
+    },{
+      foreignKeyName: "orcamento_projeto_id_fkey"
+      columns: ["projeto_id"]
+isOneToOne: false
+      referencedRelation: "v_projeto_custo"
+      referencedColumns: ["projeto_id"]
+    },{
+      foreignKeyName: "orcamento_projeto_id_fkey"
+      columns: ["projeto_id"]
+isOneToOne: false
+      referencedRelation: "v_projeto_preco_canal"
+      referencedColumns: ["projeto_id"]
+    }
+                  ]
+                },"v_plate_custo": {
+                  Row: {
+                    "custo_energia": number | null,"custo_filamento": number | null,"custo_maquina": number | null,"gramas_total": number | null,"loja_id": number,"minutos_total": number | null,"nome": string,"ordem": number,"plate_id": number,"projeto_id": number,"repeticoes": number
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "plate_projeto_id_fkey"
+      columns: ["projeto_id"]
+isOneToOne: false
+      referencedRelation: "projeto"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "plate_projeto_id_fkey"
+      columns: ["projeto_id"]
+isOneToOne: false
+      referencedRelation: "v_estoque"
+      referencedColumns: ["projeto_id"]
+    },{
+      foreignKeyName: "plate_projeto_id_fkey"
+      columns: ["projeto_id"]
+isOneToOne: false
+      referencedRelation: "v_projeto_custo"
+      referencedColumns: ["projeto_id"]
+    },{
+      foreignKeyName: "plate_projeto_id_fkey"
+      columns: ["projeto_id"]
+isOneToOne: false
+      referencedRelation: "v_projeto_preco_canal"
+      referencedColumns: ["projeto_id"]
+    }
+                  ]
+                },"v_projeto_custo": {
+                  Row: {
+                    "ativo": boolean,"canal": string | null,"criado_em": string,"custo_energia": number | null,"custo_extras": number | null,"custo_filamento": number | null,"custo_mao_obra": number | null,"custo_maquina": number | null,"custo_total": number | null,"custo_unit": number | null,"gramas": number | null,"link_makerworld": string | null,"loja_id": number,"lucro_por_hora": number | null,"lucro_unit": number | null,"margem_desejada": number | null,"margem_real": number | null,"minutos_impressao": number | null,"minutos_mao_obra": number | null,"nome": string,"nome_original": string | null,"preco_praticado": number | null,"preco_sugerido": number | null,"projeto_id": number,"qtd_plates": number | null,"taxa_fixa": number | null,"taxa_perc": number | null,"unidades": number
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    
+                  ]
+                },"v_projeto_preco_canal": {
+                  Row: {
+                    "canal": string,"canal_id": number,"custo_unit": number | null,"loja_id": number,"lucro_unit": number | null,"margem_desejada": number | null,"nome": string,"preco_praticado": number | null,"preco_sugerido": number | null,"projeto_id": number,"taxa_fixa": number,"taxa_perc": number
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    
+                  ]
+                },"v_venda_resultado": {
+                  Row: {
+                    "acerto_id": number | null,"baixa_estoque": boolean,"canal": string | null,"canal_id": number | null,"cliente": string | null,"custo": number | null,"custo_unit": number | null,"data": string,"evento_id": number | null,"forma_pagamento_id": number | null,"id": number,"loja_id": number,"lucro": number | null,"mes": string | null,"orcamento_id": number | null,"origem_id": string | null,"preco_unit": number,"projeto": string,"projeto_id": number,"qtd": number,"receita": number | null,"taxa_valor": number,"vendido_por": string | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "venda_canal_id_fkey"
+      columns: ["canal_id"]
+isOneToOne: false
+      referencedRelation: "canal"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "venda_canal_id_fkey"
+      columns: ["canal_id"]
+isOneToOne: false
+      referencedRelation: "v_projeto_preco_canal"
+      referencedColumns: ["canal_id"]
+    },{
+      foreignKeyName: "venda_orcamento_id_fkey"
+      columns: ["orcamento_id"]
+isOneToOne: false
+      referencedRelation: "orcamento"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "venda_orcamento_id_fkey"
+      columns: ["orcamento_id"]
+isOneToOne: false
+      referencedRelation: "v_orcamento"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "venda_projeto_id_fkey"
+      columns: ["projeto_id"]
+isOneToOne: false
+      referencedRelation: "projeto"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "venda_projeto_id_fkey"
+      columns: ["projeto_id"]
+isOneToOne: false
+      referencedRelation: "v_estoque"
+      referencedColumns: ["projeto_id"]
+    },{
+      foreignKeyName: "venda_projeto_id_fkey"
+      columns: ["projeto_id"]
+isOneToOne: false
+      referencedRelation: "v_projeto_custo"
+      referencedColumns: ["projeto_id"]
+    },{
+      foreignKeyName: "venda_projeto_id_fkey"
+      columns: ["projeto_id"]
+isOneToOne: false
+      referencedRelation: "v_projeto_preco_canal"
+      referencedColumns: ["projeto_id"]
+    }
+                  ]
+                }
+          }
+          Functions: {
+            "aprovar_orcamento":
+{ Args: { "p_forma_pagamento_id"?: number,"p_orcamento_id": number }; Returns: number
+                           },
+"carregar_exemplo":
+{ Args: Record<PropertyKey, never>; Returns: undefined
+                           },
+"duplicar_projeto":
+{ Args: { "p_nome"?: string,"p_projeto_id": number }; Returns: number
+                           },
+"garantir_configuracao":
+{ Args: { "p_loja_id"?: number }; Returns: undefined
+                           }
+          }
+          Enums: {
+            "material_filamento": "PLA"|"PETG"|"TPU"|"outro","origem_mov": "entrada"|"venda"|"ajuste"|"importacao","status_orcamento": "aberto"|"aprovado"|"recusado","tipo_canal": "whatsapp"|"instagram"|"feira"|"marketplace"|"outro"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -1515,6 +2135,10 @@ export const Constants = {
         },"core": {
           Enums: {
             
+          }
+        },"impressao3d": {
+          Enums: {
+            "material_filamento": ["PLA", "PETG", "TPU", "outro"],"origem_mov": ["entrada", "venda", "ajuste", "importacao"],"status_orcamento": ["aberto", "aprovado", "recusado"],"tipo_canal": ["whatsapp", "instagram", "feira", "marketplace", "outro"]
           }
         }
 } as const
